@@ -366,6 +366,28 @@ OPENCLAW_HOME=/path/to/other/.openclaw npm run dev -- --port 3001
 
 ---
 
+## Route smoke test / 路由冒烟测试
+
+Run the route-wide browser smoke test (build + start on a free local port + check every app route discovered from `npm run build` output):
+
+运行路由级浏览器冒烟测试（自动 build + 在空闲端口启动 + 按 `npm run build` 输出遍历所有应用路由）：
+
+```bash
+npm run test:smoke:routes
+```
+
+This test fails if any route triggers:
+- `pageerror`
+- `console.error`
+- failed JS chunk request (`/_next/static/chunks/*.js` with HTTP >= 400)
+
+若任一路由出现以下情况，测试会失败：
+- `pageerror`
+- `console.error`
+- JS chunk 请求失败（`/_next/static/chunks/*.js` 且 HTTP >= 400）
+
+---
+
 ## Tech Stack / 技术栈
 
 | Layer / 层 | Tech / 技术 |

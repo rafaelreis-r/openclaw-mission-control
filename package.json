@@ -35,6 +35,7 @@
     "lint": "eslint",
     "test:e2e": "playwright test",
     "test:e2e:headed": "playwright test --headed",
+    "test:smoke:routes": "node scripts/smoke-routes.mjs",
     "dashboard": "node bin/cli.mjs",
     "setup": "./setup.sh",
     "setup:dev": "./setup.sh --dev --no-service"

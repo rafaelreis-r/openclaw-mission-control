@@ -2,6 +2,8 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Keep tracing inside this repository and avoid walking unrelated parent dirs.
+  outputFileTracingRoot: __dirname,
   // Ensure modules resolve from project root (avoids HOME being used as context)
   webpack: (config, { dir }) => {
     config.resolve.modules = [
